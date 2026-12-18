@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T1 - App Architecture & Multi-Screen UI</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f1f5f9; color: #1e293b; }
+header { background: #4338ca; color: white; padding: 22px; text-align: center; }
+nav { background: white; padding: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+button { background: #4338ca; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+button:hover { background: #312e81; }
+.container { max-width: 850px; margin: 25px auto; padding: 20px; }
+.card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
+h2 { margin-bottom: 15px; color: #4338ca; }
+.hidden { display: none; }
+footer { text-align: center; padding: 20px; color: #64748b; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AI Student Productivity App (T1)</h1>
+  <p>Multi-Screen Architecture & Reusable Components</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('tasks')">My Tasks</button>
+  <button onclick="showPage('ai')">AI Assistant</button>
+  <button onclick="showPage('profile')">Profile</button>
+</nav>
+
+<div class="container">
+  <section id="home" class="card">
+    <h2>Welcome to Dashboard!</h2>
+    <p>Reusable Header, Navigation Bar, Card & Button components active.</p>
+  </section>
+
+  <section id="tasks" class="card hidden">
+    <h2>Task Management Screen</h2>
+    <p>Dedicated screen layout for academic tasks and deadlines.</p>
+  </section>
+
+  <section id="ai" class="card hidden">
+    <h2>AI Study Assistant Screen</h2>
+    <p>Dedicated screen layout for study planning suggestions.</p>
+  </section>
+
+  <section id="profile" class="card hidden">
+    <h2>User Profile Screen</h2>
+    <p>Dedicated screen layout for student/mentor details and testing.</p>
+  </section>
+</div>
+
+<footer>Task T1 | Output: Functional Multi-Screen App</footer>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll(".container > section")
+    .forEach(section => section.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+</script>
+</body>
+</html>
